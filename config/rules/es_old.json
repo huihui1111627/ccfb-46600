@@ -1,0 +1,14 @@
+{
+  "name": "es_old",
+  "inherits": "base",
+  "description": "西班牙语旧规则（1994 前）：ch 与 ll 两个字母合起来各当一个字母，分别排在 c、l 之后；ñ 独立排在 n 之后",
+  "detach": ["ñ"],
+  "addAfter": {
+    "anchor": "n",
+    "groups": [{"name": "ñ", "entries": [{"rune": "ñ", "upper": "Ñ", "sec": 1}]}]
+  },
+  "contractions": [
+    {"name": "ch", "text": "ch", "after": "c", "upper": "CH"},
+    {"name": "ll", "text": "ll", "after": "l", "upper": "LL"}
+  ]
+}

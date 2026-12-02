@@ -1,0 +1,22 @@
+{
+  "name": "zh",
+  "inherits": "base",
+  "description": "中文规则：常用汉字按汉语拼音字母顺序定位到字母表对应位置；日语规则里同形汉字顺序不同，用于跨规则差异验证",
+  "addAfter": {
+    "anchor": "9",
+    "groups": [
+      {"name": "本", "entries": [{"rune": "本", "sec": 1}]},
+      {"name": "川", "entries": [{"rune": "川", "sec": 1}]},
+      {"name": "第", "entries": [{"rune": "第", "sec": 1}]},
+      {"name": "高", "entries": [{"rune": "高", "sec": 1}]},
+      {"name": "局", "entries": [{"rune": "局", "sec": 1}]},
+      {"name": "林", "entries": [{"rune": "林", "sec": 1}]},
+      {"name": "南", "entries": [{"rune": "南", "sec": 1}]},
+      {"name": "日", "entries": [{"rune": "日", "sec": 1}]},
+      {"name": "山", "entries": [{"rune": "山", "sec": 1}]},
+      {"name": "田", "entries": [{"rune": "田", "sec": 1}]},
+      {"name": "小", "entries": [{"rune": "小", "sec": 1}]},
+      {"name": "中", "entries": [{"rune": "中", "sec": 1}]}
+    ]
+  }
+}

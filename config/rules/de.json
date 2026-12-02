@@ -1,0 +1,5 @@
+{
+  "name": "de",
+  "inherits": "base",
+  "description": "德语规则：ä/ö/ü 视为 a/o/u 的附加符号变体，ß 在同组内"
+}

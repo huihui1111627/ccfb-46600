@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冰壶馆 · 多语言排序规则子系统</title>
+<style>
+  :root {
+    --bg: #0f1720; --panel: #182433; --panel2: #1f2f42; --line: #2c4057;
+    --text: #e6edf5; --muted: #8fa3b8; --accent: #4cc2ff; --accent2: #7ee0c0;
+    --warn: #ffb454; --danger: #ff7a7a; --ok: #7ee0a0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    padding: 22px 28px 16px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(120deg, #16283c, #12202f);
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: 1px; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 28px 60px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  section.card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 18px 20px; margin-bottom: 22px;
+  }
+  section.card h2 {
+    margin: 0 0 14px; font-size: 16px; color: var(--accent);
+    display: flex; align-items: center; gap: 8px;
+  }
+  section.card h2 .tag {
+    font-size: 11px; color: var(--muted); border: 1px solid var(--line);
+    padding: 2px 8px; border-radius: 999px; font-weight: normal;
+  }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  input[type=text], textarea, select {
+    width: 100%; background: var(--panel2); border: 1px solid var(--line);
+    color: var(--text); border-radius: 8px; padding: 10px 12px; font-size: 14px;
+    font-family: inherit;
+  }
+  textarea { min-height: 90px; resize: vertical; font-family: ui-monospace, Menlo, monospace; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+  button {
+    background: var(--accent); color: #06223a; border: none; border-radius: 8px;
+    padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 14px;
+  }
+  button:hover { filter: brightness(1.08); }
+  button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 160px; }
+  .switch { display: flex; align-items: center; gap: 8px; margin-top: 22px; font-size: 13px; color: var(--muted); }
+  .switch input { width: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  td.mono, .mono { font-family: ui-monospace, Menlo, monospace; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; }
+  .pill.lt { background: rgba(126,224,160,.15); color: var(--ok); }
+  .pill.gt { background: rgba(255,122,122,.15); color: var(--danger); }
+  .pill.eq { background: rgba(143,163,184,.18); color: var(--muted); }
+  .level-line { display: flex; justify-content: space-between; align-items: center;
+    padding: 9px 12px; border-radius: 8px; margin-top: 8px; background: var(--panel2);
+    border: 1px solid var(--line); font-size: 13px; }
+  .level-line.diff { border-color: var(--warn); background: rgba(255,180,84,.08); }
+  .level-line .lv { color: var(--muted); }
+  .summary { margin-top: 14px; padding: 12px 14px; border-radius: 8px; background: var(--panel2);
+    border-left: 3px solid var(--accent); font-size: 14px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  .err { color: var(--danger); font-size: 13px; margin-top: 10px; white-space: pre-wrap; }
+  .ok-text { color: var(--ok); }
+  .rule-desc { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .examples button { margin: 6px 6px 0 0; padding: 5px 10px; font-size: 12px;
+    background: var(--panel2); color: var(--accent2); border: 1px solid var(--line); font-weight: normal; }
+</style>
+</head>
+<body>
+<header>
+  <h1>冰壶馆国际邀请赛 · 多语言排序规则子系统</h1>
+  <p>规则全部来自本地配置文件（config/rules/*.json），不依赖操作系统区域设置。支持多级权重、反向二级、字母收缩/展开、数值排序、可忽略标点与大小写不敏感索引。</p>
+</header>
+<main>
+
+  <section class="card">
+    <h2>① 两段文字分级比较 <span class="tag">看谁大谁小 · 差在哪一级</span></h2>
+    <div class="grid">
+      <div>
+        <label>文字 A</label>
+        <input type="text" id="cmpA" value="Strauß">
+        <label>文字 B</label>
+        <input type="text" id="cmpB" value="Strauss">
+      </div>
+      <div>
+        <label>排序规则</label>
+        <select id="cmpRule"></select>
+        <div class="switch">
+          <input type="checkbox" id="cmpNumeric">
+          <label for="cmpNumeric" style="margin:0">数字按数值大小排（NUMERIC，如 第2局 &lt; 第10局）</label>
+        </div>
+      </div>
+    </div>
+    <div class="examples" id="examples"></div>
+    <button id="cmpBtn">比较</button>
+    <div id="cmpResult" style="margin-top:16px"></div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>② 索引与规则一览 <span class="tag">每个索引用哪个规则</span></h2>
+      <table>
+        <thead><tr><th>表</th><th>索引</th><th>列</th><th>排序规则</th><th>NUMERIC</th><th>条目</th></tr></thead>
+        <tbody id="indexBody"></tbody>
+      </table>
+      <p class="muted" style="margin-top:10px">下方为全部已加载规则及其继承关系与关键参数。</p>
+      <table>
+        <thead><tr><th>规则</th><th>继承</th><th>级别</th><th>反向级</th><th>组/收缩/展开</th><th>说明</th></tr></thead>
+        <tbody id="ruleBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>③ SQL 控制台 <span class="tag">建表 · 建索引 · 查询</span></h2>
+      <textarea id="sqlInput">SELECT name FROM athletes ORDER BY name COLLATE sv</textarea>
+      <div>
+        <button id="sqlBtn">执行</button>
+        <button class="ghost" id="sqlClear" type="button">清空结果</button>
+      </div>
+      <div id="sqlError" class="err" style="display:none"></div>
+      <div id="sqlResult" style="margin-top:14px"></div>
+      <p class="muted" style="margin-top:12px">
+        支持：CREATE TABLE / CREATE INDEX ... COLLATE ... [NUMERIC] / INSERT /
+        SELECT ... WHERE col = 'x' | LIKE '前缀%' / ORDER BY ... COLLATE ... / GROUP BY / COUNT(*) / LIMIT / SHOW TABLES / SHOW INDEX
+      </p>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let rulesCache = [];
+
+async function getJSON(url, opts) {
+  const res = await fetch(url, opts);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+  return data;
+}
+
+async function loadRules() {
+  rulesCache = await getJSON("/api/rules");
+  const sel = $("cmpRule");
+  sel.innerHTML = "";
+  for (const r of rulesCache) {
+    const o = document.createElement("option");
+    o.value = r.name;
+    o.textContent = r.name + (r.parent ? "（继承 " + r.parent + "）" : "");
+    sel.appendChild(o);
+  }
+  sel.value = "de_phone";
+
+  const rb = $("ruleBody");
+  rb.innerHTML = "";
+  for (const r of rulesCache) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="mono">${r.name}</td><td class="mono">${r.parent || "—"}</td>
+      <td>${r.maxLevel}</td><td>${r.backwardLevel || "—"}</td>
+      <td class="mono">${r.groups}/${r.contractions}/${r.expansions}</td>
+      <td class="rule-desc">${r.description}</td>`;
+    rb.appendChild(tr);
+  }
+}
+
+async function loadIndexes() {
+  const infos = await getJSON("/api/indexes");
+  const tb = $("indexBody");
+  tb.innerHTML = "";
+  if (infos.length === 0) {
+    tb.innerHTML = `<tr><td colspan="6" class="muted">暂无索引，可用 SQL 控制台创建</td></tr>`;
+    return;
+  }
+  for (const ix of infos) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="mono">${ix.table}</td><td class="mono">${ix.index}</td>
+      <td class="mono">${ix.column}</td><td class="mono" style="color:var(--accent2)">${ix.collate}</td>
+      <td>${ix.numeric ? "开" : "关"}</td><td>${ix.entries}</td>`;
+    tb.appendChild(tr);
+  }
+}
+
+function cmpPill(cmp) {
+  if (cmp < 0) return '<span class="pill lt">A &lt; B</span>';
+  if (cmp > 0) return '<span class="pill gt">A &gt; B</span>';
+  return '<span class="pill eq">相等</span>';
+}
+
+async function runCompare() {
+  const body = {
+    a: $("cmpA").value, b: $("cmpB").value,
+    rule: $("cmpRule").value, numeric: $("cmpNumeric").checked,
+  };
+  try {
+    const r = await getJSON("/api/compare", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    let html = `<div class="row" style="margin-bottom:6px">
+      <div>整体结果：${cmpPill(r.cmp)}</div>
+      <div class="muted">首个差异级别：${r.diffLevel === 0 ? "无（完全相等）" : r.diffLevel}</div></div>`;
+    for (const lv of r.levels) {
+      html += `<div class="level-line ${!lv.equal ? "diff" : ""}">
+        <span class="lv">${lv.name}</span>
+        <span>${lv.equal ? '<span class="pill eq">本级相等</span>' : cmpPill(lv.cmp)}</span></div>`;
+    }
+    html += `<div class="summary">${r.summary}</div>`;
+    $("cmpResult").innerHTML = html;
+  } catch (e) {
+    $("cmpResult").innerHTML = `<div class="err">${e.message}</div>`;
+  }
+}
+
+function renderSQL(r) {
+  $("sqlError").style.display = "none";
+  let html = "";
+  if (r.notice) html += `<div class="summary ok-text">${r.notice}</div>`;
+  if (r.columns && r.columns.length) {
+    html += "<table><thead><tr>";
+    for (const c of r.columns) html += `<th>${c}</th>`;
+    html += "</tr></thead><tbody>";
+    if (!r.rows || r.rows.length === 0) {
+      html += `<tr><td colspan="${r.columns.length}" class="muted">0 行</td></tr>`;
+    }
+    for (const row of r.rows || []) {
+      html += "<tr>";
+      for (const v of row) html += `<td class="mono">${escapeHTML(v)}</td>`;
+      html += "</tr>";
+    }
+    html += "</tbody></table>";
+    if (r.rows) html += `<p class="muted">${r.rows.length} 行</p>`;
+  }
+  $("sqlResult").innerHTML = html;
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function runSQL() {
+  try {
+    const r = await getJSON("/api/sql", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sql: $("sqlInput").value }),
+    });
+    renderSQL(r);
+    await loadIndexes(); // DDL 后刷新索引表
+  } catch (e) {
+    $("sqlError").style.display = "block";
+    $("sqlError").textContent = e.message;
+  }
+}
+
+const examples = [
+  ["Strauß", "Strauss", "de_phone"],
+  ["côte", "coté", "fr"],
+  ["az", "äz", "sv"],
+  ["chico", "czar", "es_old"],
+  ["第2局", "第10局", "base"],
+  ["Björk", "bjork", "ci"],
+  ["やまだ", "ヤマダ", "ja"],
+];
+for (const [a, b, rule] of examples) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.textContent = `${a} ⇄ ${b}（${rule}）`;
+  btn.onclick = () => {
+    $("cmpA").value = a; $("cmpB").value = b; $("cmpRule").value = rule;
+    $("cmpNumeric").checked = (rule === "base" && a.includes("第"));
+    runCompare();
+  };
+  $("examples").appendChild(btn);
+}
+
+$("cmpBtn").onclick = runCompare;
+$("sqlBtn").onclick = runSQL;
+$("sqlClear").onclick = () => { $("sqlResult").innerHTML = ""; $("sqlError").style.display = "none"; };
+$("cmpRule").onchange = runCompare;
+$("cmpNumeric").onchange = runCompare;
+
+(async function init() {
+  await loadRules();
+  await loadIndexes();
+  await runCompare();
+})();
+</script>
+</body>
+</html>

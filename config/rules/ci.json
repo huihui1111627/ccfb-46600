@@ -1,0 +1,6 @@
+{
+  "name": "ci",
+  "inherits": "base",
+  "description": "忽略大小写与附加符号的规则：只比较到第一级，标点空格为可忽略项；用于模糊查询索引验证",
+  "maxLevel": 1
+}

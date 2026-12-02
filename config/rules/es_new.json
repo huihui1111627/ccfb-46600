@@ -1,0 +1,10 @@
+{
+  "name": "es_new",
+  "inherits": "base",
+  "description": "西班牙语新规则：不再把 ch、ll 当独立字母，按普通两个字母排序；ñ 仍独立排在 n 之后",
+  "detach": ["ñ"],
+  "addAfter": {
+    "anchor": "n",
+    "groups": [{"name": "ñ", "entries": [{"rune": "ñ", "upper": "Ñ", "sec": 1}]}]
+  }
+}

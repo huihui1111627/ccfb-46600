@@ -1,0 +1,213 @@
+{
+  "name": "ja",
+  "inherits": "base",
+  "description": "日语规则：平假名按五十音顺序为主序，片假名作为对应平假名的二级变体；浊音/半浊音独立成组；常用汉字给固定序位",
+  "addAfter": {
+    "anchor": "9",
+    "groups": [
+      {"name": "あ", "entries": [
+        {"rune": "あ", "sec": 1},
+        {"rune": "ア", "sec": 2}
+      ]},
+      {"name": "い", "entries": [
+        {"rune": "い", "sec": 1},
+        {"rune": "イ", "sec": 2}
+      ]},
+      {"name": "う", "entries": [
+        {"rune": "う", "sec": 1},
+        {"rune": "ウ", "sec": 2}
+      ]},
+      {"name": "え", "entries": [
+        {"rune": "え", "sec": 1},
+        {"rune": "エ", "sec": 2}
+      ]},
+      {"name": "お", "entries": [
+        {"rune": "お", "sec": 1},
+        {"rune": "オ", "sec": 2}
+      ]},
+      {"name": "か", "entries": [
+        {"rune": "か", "sec": 1},
+        {"rune": "カ", "sec": 2}
+      ]},
+      {"name": "が", "entries": [
+        {"rune": "が", "sec": 1},
+        {"rune": "ガ", "sec": 2}
+      ]},
+      {"name": "き", "entries": [
+        {"rune": "き", "sec": 1},
+        {"rune": "キ", "sec": 2}
+      ]},
+      {"name": "ぎ", "entries": [
+        {"rune": "ぎ", "sec": 1},
+        {"rune": "ギ", "sec": 2}
+      ]},
+      {"name": "く", "entries": [
+        {"rune": "く", "sec": 1},
+        {"rune": "ク", "sec": 2}
+      ]},
+      {"name": "ぐ", "entries": [
+        {"rune": "ぐ", "sec": 1},
+        {"rune": "グ", "sec": 2}
+      ]},
+      {"name": "け", "entries": [
+        {"rune": "け", "sec": 1},
+        {"rune": "ケ", "sec": 2}
+      ]},
+      {"name": "げ", "entries": [
+        {"rune": "げ", "sec": 1},
+        {"rune": "ゲ", "sec": 2}
+      ]},
+      {"name": "こ", "entries": [
+        {"rune": "こ", "sec": 1},
+        {"rune": "コ", "sec": 2}
+      ]},
+      {"name": "ご", "entries": [
+        {"rune": "ご", "sec": 1},
+        {"rune": "ゴ", "sec": 2}
+      ]},
+      {"name": "さ", "entries": [
+        {"rune": "さ", "sec": 1},
+        {"rune": "サ", "sec": 2}
+      ]},
+      {"name": "ざ", "entries": [
+        {"rune": "ざ", "sec": 1},
+        {"rune": "ザ", "sec": 2}
+      ]},
+      {"name": "し", "entries": [
+        {"rune": "し", "sec": 1},
+        {"rune": "シ", "sec": 2}
+      ]},
+      {"name": "じ", "entries": [
+        {"rune": "じ", "sec": 1},
+        {"rune": "ジ", "sec": 2}
+      ]},
+      {"name": "す", "entries": [
+        {"rune": "す", "sec": 1},
+        {"rune": "ス", "sec": 2}
+      ]},
+      {"name": "ず", "entries": [
+        {"rune": "ず", "sec": 1},
+        {"rune": "ズ", "sec": 2}
+      ]},
+      {"name": "せ", "entries": [
+        {"rune": "せ", "sec": 1},
+        {"rune": "セ", "sec": 2}
+      ]},
+      {"name": "ぜ", "entries": [
+        {"rune": "ぜ", "sec": 1},
+        {"rune": "ゼ", "sec": 2}
+      ]},
+      {"name": "そ", "entries": [
+        {"rune": "そ", "sec": 1},
+        {"rune": "ソ", "sec": 2}
+      ]},
+      {"name": "ぞ", "entries": [
+        {"rune": "ぞ", "sec": 1},
+        {"rune": "ゾ", "sec": 2}
+      ]},
+      {"name": "た", "entries": [
+        {"rune": "た", "sec": 1},
+        {"rune": "タ", "sec": 2}
+      ]},
+      {"name": "な", "entries": [
+        {"rune": "な", "sec": 1},
+        {"rune": "ナ", "sec": 2}
+      ]},
+      {"name": "に", "entries": [
+        {"rune": "に", "sec": 1},
+        {"rune": "ニ", "sec": 2}
+      ]},
+      {"name": "ぬ", "entries": [
+        {"rune": "ぬ", "sec": 1},
+        {"rune": "ヌ", "sec": 2}
+      ]},
+      {"name": "ね", "entries": [
+        {"rune": "ね", "sec": 1},
+        {"rune": "ネ", "sec": 2}
+      ]},
+      {"name": "の", "entries": [
+        {"rune": "の", "sec": 1},
+        {"rune": "ノ", "sec": 2}
+      ]},
+      {"name": "は", "entries": [
+        {"rune": "は", "sec": 1},
+        {"rune": "ハ", "sec": 2}
+      ]},
+      {"name": "ま", "entries": [
+        {"rune": "ま", "sec": 1},
+        {"rune": "マ", "sec": 2}
+      ]},
+      {"name": "み", "entries": [
+        {"rune": "み", "sec": 1},
+        {"rune": "ミ", "sec": 2}
+      ]},
+      {"name": "む", "entries": [
+        {"rune": "む", "sec": 1},
+        {"rune": "ム", "sec": 2}
+      ]},
+      {"name": "め", "entries": [
+        {"rune": "め", "sec": 1},
+        {"rune": "メ", "sec": 2}
+      ]},
+      {"name": "も", "entries": [
+        {"rune": "も", "sec": 1},
+        {"rune": "モ", "sec": 2}
+      ]},
+      {"name": "や", "entries": [
+        {"rune": "や", "sec": 1},
+        {"rune": "ヤ", "sec": 2}
+      ]},
+      {"name": "ゆ", "entries": [
+        {"rune": "ゆ", "sec": 1},
+        {"rune": "ユ", "sec": 2}
+      ]},
+      {"name": "よ", "entries": [
+        {"rune": "よ", "sec": 1},
+        {"rune": "ヨ", "sec": 2}
+      ]},
+      {"name": "ら", "entries": [
+        {"rune": "ら", "sec": 1},
+        {"rune": "ラ", "sec": 2}
+      ]},
+      {"name": "り", "entries": [
+        {"rune": "り", "sec": 1},
+        {"rune": "リ", "sec": 2}
+      ]},
+      {"name": "る", "entries": [
+        {"rune": "る", "sec": 1},
+        {"rune": "ル", "sec": 2}
+      ]},
+      {"name": "れ", "entries": [
+        {"rune": "れ", "sec": 1},
+        {"rune": "レ", "sec": 2}
+      ]},
+      {"name": "ろ", "entries": [
+        {"rune": "ろ", "sec": 1},
+        {"rune": "ロ", "sec": 2}
+      ]},
+      {"name": "わ", "entries": [
+        {"rune": "わ", "sec": 1},
+        {"rune": "ワ", "sec": 2}
+      ]},
+      {"name": "を", "entries": [
+        {"rune": "を", "sec": 1},
+        {"rune": "ヲ", "sec": 2}
+      ]},
+      {"name": "ん", "entries": [
+        {"rune": "ん", "sec": 1},
+        {"rune": "ン", "sec": 2}
+      ]},
+      {"name": "日", "entries": [{"rune": "日", "sec": 1}]},
+      {"name": "本", "entries": [{"rune": "本", "sec": 1}]},
+      {"name": "田", "entries": [{"rune": "田", "sec": 1}]},
+      {"name": "中", "entries": [{"rune": "中", "sec": 1}]},
+      {"name": "高", "entries": [{"rune": "高", "sec": 1}]},
+      {"name": "林", "entries": [{"rune": "林", "sec": 1}]},
+      {"name": "小", "entries": [{"rune": "小", "sec": 1}]},
+      {"name": "山", "entries": [{"rune": "山", "sec": 1}]},
+      {"name": "川", "entries": [{"rune": "川", "sec": 1}]},
+      {"name": "第", "entries": [{"rune": "第", "sec": 1}]},
+      {"name": "局", "entries": [{"rune": "局", "sec": 1}]}
+    ]
+  }
+}

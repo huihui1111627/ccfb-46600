@@ -1,0 +1,18 @@
+{
+  "name": "de_phone",
+  "inherits": "de",
+  "description": "德语电话簿规则（DIN #2）：ä/ö/ü 拆成独立字母排到字母表末尾；ß 展开成 ss（一个字母当两个字母排）",
+  "detach": ["ä", "ö", "ü", "ß"],
+  "addAfter": {
+    "anchor": "z",
+    "groups": [
+      {"name": "ä", "entries": [{"rune": "ä", "upper": "Ä", "sec": 1}]},
+      {"name": "ö", "entries": [{"rune": "ö", "upper": "Ö", "sec": 1}]},
+      {"name": "ü", "entries": [{"rune": "ü", "upper": "Ü", "sec": 1}]}
+    ]
+  },
+  "expansions": [
+    {"rune": "ß", "expands": "ss"},
+    {"rune": "ẞ", "expands": "SS"}
+  ]
+}

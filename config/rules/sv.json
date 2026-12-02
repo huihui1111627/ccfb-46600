@@ -1,0 +1,18 @@
+{
+  "name": "sv",
+  "inherits": "base",
+  "description": "瑞典语规则：w 当作 v 的变体；å/ä/ö 拆成独立字母，按 å、ä、ö 排在字母表最后",
+  "detach": ["w", "å", "ä", "ö"],
+  "addAfter": {
+    "anchor": "z",
+    "groups": [
+      {"name": "å", "entries": [{"rune": "å", "upper": "Å", "sec": 1}]},
+      {"name": "ä", "entries": [{"rune": "ä", "upper": "Ä", "sec": 1}]},
+      {"name": "ö", "entries": [{"rune": "ö", "upper": "Ö", "sec": 1}]}
+    ]
+  },
+  "addEntriesToGroup": {
+    "group": "v",
+    "entries": [{"rune": "w", "upper": "W", "sec": 10}]
+  }
+}

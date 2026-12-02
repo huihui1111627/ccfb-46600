@@ -1,0 +1,18 @@
+{
+  "name": "cs",
+  "inherits": "base",
+  "description": "捷克语规则：ch 合起来当一个字母排在 h 之后；č/ř/š/ž 是独立字母排在字母表后部",
+  "detach": ["č", "ř", "š", "ž"],
+  "addAfter": {
+    "anchor": "z",
+    "groups": [
+      {"name": "č", "entries": [{"rune": "č", "upper": "Č", "sec": 1}]},
+      {"name": "ř", "entries": [{"rune": "ř", "upper": "Ř", "sec": 1}]},
+      {"name": "š", "entries": [{"rune": "š", "upper": "Š", "sec": 1}]},
+      {"name": "ž", "entries": [{"rune": "ž", "upper": "Ž", "sec": 1}]}
+    ]
+  },
+  "contractions": [
+    {"name": "ch", "text": "ch", "after": "h", "upper": "CH"}
+  ]
+}

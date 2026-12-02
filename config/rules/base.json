@@ -1,0 +1,119 @@
+{
+  "name": "base",
+  "description": "基础拉丁排序规则：变体字母作为基础字母的二级（附加符号）变体，三级区分大小写",
+  "maxLevel": 3,
+  "variableMode": "ignorable",
+  "numeric": false,
+  "groups": [
+    {"name": "a", "entries": [
+      {"rune": "a", "upper": "A", "sec": 1},
+      {"rune": "à", "upper": "À", "sec": 2},
+      {"rune": "á", "upper": "Á", "sec": 3},
+      {"rune": "â", "upper": "Â", "sec": 4},
+      {"rune": "ä", "upper": "Ä", "sec": 5},
+      {"rune": "å", "upper": "Å", "sec": 6},
+      {"rune": "ã", "upper": "Ã", "sec": 7}
+    ]},
+    {"name": "b", "entries": [{"rune": "b", "upper": "B", "sec": 1}]},
+    {"name": "c", "entries": [
+      {"rune": "c", "upper": "C", "sec": 1},
+      {"rune": "ç", "upper": "Ç", "sec": 8},
+      {"rune": "č", "upper": "Č", "sec": 9}
+    ]},
+    {"name": "d", "entries": [{"rune": "d", "upper": "D", "sec": 1}]},
+    {"name": "e", "entries": [
+      {"rune": "e", "upper": "E", "sec": 1},
+      {"rune": "è", "upper": "È", "sec": 2},
+      {"rune": "é", "upper": "É", "sec": 3},
+      {"rune": "ê", "upper": "Ê", "sec": 4},
+      {"rune": "ë", "upper": "Ë", "sec": 5}
+    ]},
+    {"name": "f", "entries": [{"rune": "f", "upper": "F", "sec": 1}]},
+    {"name": "g", "entries": [{"rune": "g", "upper": "G", "sec": 1}]},
+    {"name": "h", "entries": [{"rune": "h", "upper": "H", "sec": 1}]},
+    {"name": "i", "entries": [
+      {"rune": "i", "upper": "I", "sec": 1},
+      {"rune": "ì", "upper": "Ì", "sec": 2},
+      {"rune": "í", "upper": "Í", "sec": 3},
+      {"rune": "î", "upper": "Î", "sec": 4},
+      {"rune": "ï", "upper": "Ï", "sec": 5}
+    ]},
+    {"name": "j", "entries": [{"rune": "j", "upper": "J", "sec": 1}]},
+    {"name": "k", "entries": [{"rune": "k", "upper": "K", "sec": 1}]},
+    {"name": "l", "entries": [{"rune": "l", "upper": "L", "sec": 1}]},
+    {"name": "m", "entries": [{"rune": "m", "upper": "M", "sec": 1}]},
+    {"name": "n", "entries": [
+      {"rune": "n", "upper": "N", "sec": 1},
+      {"rune": "ñ", "upper": "Ñ", "sec": 7}
+    ]},
+    {"name": "o", "entries": [
+      {"rune": "o", "upper": "O", "sec": 1},
+      {"rune": "ò", "upper": "Ò", "sec": 2},
+      {"rune": "ó", "upper": "Ó", "sec": 3},
+      {"rune": "ô", "upper": "Ô", "sec": 4},
+      {"rune": "ö", "upper": "Ö", "sec": 5},
+      {"rune": "õ", "upper": "Õ", "sec": 7}
+    ]},
+    {"name": "p", "entries": [{"rune": "p", "upper": "P", "sec": 1}]},
+    {"name": "q", "entries": [{"rune": "q", "upper": "Q", "sec": 1}]},
+    {"name": "r", "entries": [
+      {"rune": "r", "upper": "R", "sec": 1},
+      {"rune": "ř", "upper": "Ř", "sec": 9}
+    ]},
+    {"name": "s", "entries": [
+      {"rune": "s", "upper": "S", "sec": 1},
+      {"rune": "š", "upper": "Š", "sec": 9},
+      {"rune": "ß", "upper": "ẞ", "sec": 1}
+    ]},
+    {"name": "t", "entries": [{"rune": "t", "upper": "T", "sec": 1}]},
+    {"name": "u", "entries": [
+      {"rune": "u", "upper": "U", "sec": 1},
+      {"rune": "ù", "upper": "Ù", "sec": 2},
+      {"rune": "ú", "upper": "Ú", "sec": 3},
+      {"rune": "û", "upper": "Û", "sec": 4},
+      {"rune": "ü", "upper": "Ü", "sec": 5}
+    ]},
+    {"name": "v", "entries": [{"rune": "v", "upper": "V", "sec": 1}]},
+    {"name": "w", "entries": [{"rune": "w", "upper": "W", "sec": 1}]},
+    {"name": "x", "entries": [{"rune": "x", "upper": "X", "sec": 1}]},
+    {"name": "y", "entries": [
+      {"rune": "y", "upper": "Y", "sec": 1},
+      {"rune": "ý", "upper": "Ý", "sec": 3},
+      {"rune": "ÿ", "upper": "Ÿ", "sec": 5}
+    ]},
+    {"name": "z", "entries": [
+      {"rune": "z", "upper": "Z", "sec": 1},
+      {"rune": "ž", "upper": "Ž", "sec": 9}
+    ]},
+    {"name": "0", "entries": [{"rune": "0", "sec": 1}]},
+    {"name": "1", "entries": [{"rune": "1", "sec": 1}]},
+    {"name": "2", "entries": [{"rune": "2", "sec": 1}]},
+    {"name": "3", "entries": [{"rune": "3", "sec": 1}]},
+    {"name": "4", "entries": [{"rune": "4", "sec": 1}]},
+    {"name": "5", "entries": [{"rune": "5", "sec": 1}]},
+    {"name": "6", "entries": [{"rune": "6", "sec": 1}]},
+    {"name": "7", "entries": [{"rune": "7", "sec": 1}]},
+    {"name": "8", "entries": [{"rune": "8", "sec": 1}]},
+    {"name": "9", "entries": [{"rune": "9", "sec": 1}]}
+  ],
+  "marks": [
+    {"rune": "̀", "sec": 2},
+    {"rune": "́", "sec": 3},
+    {"rune": "̂", "sec": 4},
+    {"rune": "̈", "sec": 5},
+    {"rune": "̧", "sec": 8},
+    {"rune": "̌", "sec": 9}
+  ],
+  "variables": [
+    {"rune": " "}, {"rune": ","}, {"rune": "."}, {"rune": "-"},
+    {"rune": "'"}, {"rune": ":"}, {"rune": ";"}, {"rune": "!"},
+    {"rune": "?"}, {"rune": "("}, {"rune": ")"}, {"rune": "/"},
+    {"rune": "\""}, {"rune": "、"}, {"rune": "。"}
+  ],
+  "expansions": [
+    {"rune": "æ", "expands": "ae"},
+    {"rune": "Æ", "expands": "AE"},
+    {"rune": "œ", "expands": "oe"},
+    {"rune": "Œ", "expands": "OE"}
+  ]
+}

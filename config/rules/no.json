@@ -1,0 +1,15 @@
+{
+  "name": "no",
+  "inherits": "base",
+  "description": "挪威语规则：æ/ø/å 是独立字母，按 æ、ø、å 排在字母表最后（与瑞典语的 å、ä、ö 顺序不同）",
+  "detach": ["å"],
+  "removeExpansions": ["æ", "Æ"],
+  "addAfter": {
+    "anchor": "z",
+    "groups": [
+      {"name": "æ", "entries": [{"rune": "æ", "upper": "Æ", "sec": 1}]},
+      {"name": "ø", "entries": [{"rune": "ø", "upper": "Ø", "sec": 1}]},
+      {"name": "å", "entries": [{"rune": "å", "upper": "Å", "sec": 1}]}
+    ]
+  }
+}

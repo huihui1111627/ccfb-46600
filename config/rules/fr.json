@@ -1,0 +1,6 @@
+{
+  "name": "fr",
+  "inherits": "base",
+  "description": "法语规则：字母表与基础相同，但第二级（附加符号权重）从字符串末尾向前比较",
+  "backwardLevel": 2
+}
